@@ -251,7 +251,7 @@ class EditorObjectData : SerializableBase
 		{
 			return true;
 		}
-		serializer.Write(BoundingCenter);
+		serializer.Read(BoundingCenter);
 
 		return true;
 	}
