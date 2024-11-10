@@ -2,7 +2,7 @@ class EditorObjectData : SerializableBase
 {
 	int GetID()
 	{
-		return 0;
+
 	}
 
 	//@ Corresponds to the spawnable typename, identical to ITEM_SpawnerObject.name
@@ -29,7 +29,7 @@ class EditorObjectData : SerializableBase
 	[NonSerialized()]
 	ref array<string> Attachments = { };
 
-	string Model
+	string Model;
 	vector BoundingCenter;
 
 	[NonSerialized()]
@@ -84,6 +84,7 @@ class EditorObjectData : SerializableBase
 		EditorObjectData data = new EditorObjectData();
 		data.Type = type;
 		data.Model = GetModelName(data.Type);
+		Print(" Model:" + GetModelName(data.Type) + ":");
 		data.BoundingCenter = GetObjectBoundingCenter(data.Type);
 		Print(" offset:" + data.BoundingCenter + ":");
 		data.Position = position;
@@ -110,6 +111,7 @@ class EditorObjectData : SerializableBase
 		EditorObjectData data = new EditorObjectData();
 		data.Type = target.GetType();
 		data.Model = target.GetShapeName();
+		data.BoundingCenter = GetObjectBoundingCenter(data.Type);
 		data.WorldObject = target;
 		data.Position = data.WorldObject.GetPosition();
 		data.Orientation = data.WorldObject.GetOrientation();
@@ -176,6 +178,7 @@ class EditorObjectData : SerializableBase
 		{
 			return;
 		}
+
 		serializer.Write(BoundingCenter);
 	}
 
@@ -244,11 +247,19 @@ class EditorObjectData : SerializableBase
 
 		serializer.Read(Model);
 
+		if (version < 6)
+		{
+			return true;
+		}
+		serializer.Write(BoundingCenter);
+
 		return true;
 	}
 
 	static string GetModelName(string class_name)
 	{
+		if (class_name.Contains(".p3d")) return class_name;
+
 		Object object = GetGame().CreateObjectEx(class_name, vector.Zero, ECE_LOCAL | ECE_NONE);
 		if (object)
 		{
