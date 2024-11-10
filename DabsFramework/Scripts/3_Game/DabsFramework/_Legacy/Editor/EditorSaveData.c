@@ -3,7 +3,7 @@ class EditorSaveData
 	[NonSerialized()]
 	static const string BIN_CHECK = "EditorBinned";
 	
-	static const int Version = 5;
+	static const int Version = 6;
 	string MapName;
 	vector CameraPosition;
 	
