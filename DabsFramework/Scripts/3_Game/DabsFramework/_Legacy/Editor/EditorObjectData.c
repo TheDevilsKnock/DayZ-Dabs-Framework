@@ -84,9 +84,7 @@ class EditorObjectData : SerializableBase
 		EditorObjectData data = new EditorObjectData();
 		data.Type = type;
 		data.Model = GetModelName(data.Type);
-		Print(" Model:" + GetModelName(data.Type) + ":");
 		data.BoundingCenter = GetObjectBoundingCenter(data.Type);
-		Print(" offset:" + data.BoundingCenter + ":");
 		data.Position = position;
 		data.Orientation = orientation;
 		data.Scale = scale;
@@ -258,6 +256,7 @@ class EditorObjectData : SerializableBase
 
 	static string GetModelName(string class_name)
 	{
+		// for actual p3ds
 		if (class_name.Contains(".p3d")) return class_name;
 
 		Object object = GetGame().CreateObjectEx(class_name, vector.Zero, ECE_LOCAL | ECE_NONE);
